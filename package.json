@@ -1,0 +1,38 @@
+{
+  "name": "ai-video-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server/index.ts",
+    "start": "tsx src/server/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "db:init": "tsx src/database/init.ts",
+    "db:seed": "tsx src/database/seed.ts",
+    "seed:assets": "tsx src/database/seed-assets.ts",
+    "test": "node --test --import tsx tests/*.test.ts",
+    "doctor": "tsx src/doctor.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^2.15.0",
+    "better-sqlite3": "^11.7.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.2.0",
+    "nanoid": "^5.0.9",
+    "uuid": "^14.0.1",
+    "ws": "^8.21.2"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/express": "^4.17.21",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

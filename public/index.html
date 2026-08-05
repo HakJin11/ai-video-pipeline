@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>숏폼 영상 생성기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="bar">
+  <h1>숏폼 영상 생성기</h1>
+  <div class="bar-status" id="health">환경 확인 중</div>
+</header>
+
+<nav class="tabs">
+  <button class="tab is-on" data-view="make">만들기</button>
+  <button class="tab" data-view="assets">에셋</button>
+</nav>
+
+<!-- ─────────── 만들기 ─────────── -->
+<main id="view-make" class="view">
+  <section class="col col-input">
+
+    <div class="field">
+      <label for="keyword">키워드</label>
+      <input id="keyword" type="text" placeholder="사랑" autocomplete="off">
+      <p class="hint">이 단어 하나로 대본을 만듭니다.</p>
+    </div>
+
+    <div class="field">
+      <label for="style">스타일</label>
+      <select id="style">
+        <option value="cinematic">영화적</option>
+        <option value="warm">따뜻한</option>
+        <option value="documentary">다큐멘터리</option>
+        <option value="anime">애니메이션</option>
+      </select>
+    </div>
+
+    <div class="split">
+      <div class="field">
+        <label for="charA">인물 A</label>
+        <select id="charA"></select>
+      </div>
+      <div class="field">
+        <label for="voiceA">A 목소리</label>
+        <select id="voiceA"></select>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="field">
+        <label for="charB">인물 B</label>
+        <select id="charB"></select>
+      </div>
+      <div class="field">
+        <label for="voiceB">B 목소리</label>
+        <select id="voiceB"></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="background">배경</label>
+      <select id="background"></select>
+    </div>
+
+    <button class="btn btn-primary" id="btn-script">대본 만들기</button>
+
+    <div class="script" id="script" hidden>
+      <div class="script-head">
+        <h2 id="script-title">—</h2>
+        <button class="btn btn-ghost" id="btn-save-script">수정 저장</button>
+      </div>
+      <div id="script-scenes"></div>
+      <button class="btn btn-primary" id="btn-video">영상 만들기</button>
+      <p class="hint" id="video-hint"></p>
+    </div>
+
+  </section>
+
+  <!-- 시그니처: 파이프라인 신호 체인 -->
+  <section class="col col-run">
+    <ol class="chain" id="chain"></ol>
+
+    <div class="result" id="result" hidden>
+      <video id="player" controls playsinline></video>
+      <a class="btn btn-primary" id="btn-download" download>내려받기</a>
+    </div>
+
+    <div class="log">
+      <div class="log-head">기록</div>
+      <div class="log-body" id="log">키워드를 입력하고 대본 만들기를 누르세요.</div>
+    </div>
+  </section>
+</main>
+
+<!-- ─────────── 에셋 ─────────── -->
+<main id="view-assets" class="view" hidden>
+  <section class="col col-input">
+    <h2 class="sec">에셋 추가</h2>
+    <div class="field">
+      <label for="a-kind">종류</label>
+      <select id="a-kind">
+        <option value="character">인물</option>
+        <option value="background">배경</option>
+        <option value="animal">동물</option>
+        <option value="robot">로봇</option>
+        <option value="prop">소품</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="a-name">이름</label>
+      <input id="a-name" type="text" placeholder="한복 입은 여성">
+    </div>
+    <div class="field">
+      <label for="a-desc">설명</label>
+      <textarea id="a-desc" rows="3" placeholder="a young Korean woman in a pale blue hanbok, long black hair"></textarea>
+      <p class="hint">영어로 쓰세요. 영상 모델 프롬프트에 그대로 들어갑니다.</p>
+    </div>
+    <div class="field">
+      <label for="a-file">이미지</label>
+      <input id="a-file" type="file" accept="image/*">
+      <p class="hint">인물은 얼굴이 크게 나온 정면 사진이 가장 잘 맞습니다.</p>
+    </div>
+    <button class="btn btn-primary" id="btn-add-asset">추가</button>
+    <p class="hint" id="asset-msg"></p>
+  </section>
+
+  <section class="col col-run">
+    <h2 class="sec">보관함</h2>
+    <div class="cards" id="asset-list"></div>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

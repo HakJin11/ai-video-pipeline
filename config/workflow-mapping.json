@@ -1,0 +1,38 @@
+{
+  "$comment": "LTX-2.3 I2V multi-subject-reference (Licon-MSR-V2) 용 노드 매핑. 워크플로우를 바꾸면 이 파일만 고치면 된다.",
+  "name": "ltx-2.3-msr-v2",
+  "fields": {
+    "globalPrompt":   { "node": "180",  "input": "global_prompt" },
+    "localPrompts":   { "node": "180",  "input": "local_prompts" },
+    "segmentLengths": { "node": "180",  "input": "segment_lengths" },
+    "negativePrompt": { "node": "185",  "input": "text" },
+    "seed":           { "node": "15",   "input": "noise_seed" },
+    "seedPass2":      { "node": "1342", "input": "noise_seed" },
+    "durationSec":    { "node": "201",  "input": "value" },
+    "fps":            { "node": "197",  "input": "value" },
+    "width":          { "node": "203",  "input": "value" },
+    "height":         { "node": "204",  "input": "value" },
+    "singlePass":     { "node": "205",  "input": "value" },
+    "refImage1":      { "node": "1273", "input": "image" },
+    "refImage2":      { "node": "1267", "input": "image" },
+    "background":     { "node": "1275", "input": "image" },
+    "outputPrefix":   { "node": "1343", "input": "filename_prefix" }
+  },
+  "audio": {
+    "$comment": "USE_NATIVE_AUDIO=false 이면 이 링크를 지운다. 오디오 latent 체인(22/23)은 트랜스포머 입력 규격이라 유지해야 한다.",
+    "outputNode": "1343",
+    "outputInput": "audio"
+  },
+  "result": {
+    "$comment": "/history 응답에서 결과 파일을 찾을 노드와 키",
+    "node": "1343",
+    "keys": ["gifs", "videos", "images"]
+  },
+  "modelNodes": {
+    "$comment": "참고용. 코드가 쓰지는 않지만 doctor 명령이 검증한다.",
+    "unet": { "node": "217", "input": "unet_name" },
+    "clip": { "node": "213", "input": "clip_name1" },
+    "videoVae": { "node": "215", "input": "vae_name" },
+    "audioVae": { "node": "210", "input": "vae_name" }
+  }
+}
